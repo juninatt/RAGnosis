@@ -29,3 +29,23 @@ def test_asking_shows_the_answer_and_its_cited_source(page: Page, server_url: st
     expect(source).to_have_attribute("href", "https://en.wikipedia.org/wiki/Blackbeard")
     expect(source).to_have_attribute("target", "_blank")
     expect(page.get_by_role("button", name="Ask")).to_be_enabled()
+
+
+def test_answers_are_short_until_another_length_is_chosen(page: Page, server_url: str) -> None:
+    page.goto(server_url)
+
+    expect(page.get_by_role("radio", name="Short")).to_be_checked()
+    expect(page.get_by_role("radio", name="Detailed")).not_to_be_checked()
+
+
+def test_the_chosen_length_is_remembered_after_a_reload(page: Page, server_url: str) -> None:
+    page.goto(server_url)
+    page.get_by_role("radio", name="Detailed").check()
+
+    # The page keeps the choice in the browser's own storage, not on the server.
+    assert page.evaluate("localStorage.getItem('ragnosis.answer-length')") == "detailed"
+
+    page.reload()
+
+    expect(page.get_by_role("radio", name="Detailed")).to_be_checked()
+    expect(page.get_by_role("radio", name="Short")).not_to_be_checked()
