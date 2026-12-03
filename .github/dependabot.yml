@@ -1,5 +1,8 @@
 # Weekly pull requests for newer dependency versions; CI tests each one.
 # Updates are grouped so a normal week brings one pull request per ecosystem.
+# Group names are short because they appear in the commit subject, such as
+# "build(deps): bump the uv group across 1 directory with 5 updates", which
+# 'tools/check_commits.py' keeps to 72 characters.
 version: 2
 updates:
   - package-ecosystem: "uv"
@@ -8,7 +11,7 @@ updates:
       interval: "weekly"
       day: "monday"
     groups:
-      python-packages:
+      uv:
         patterns: ["*"]
     commit-message:
       # Gives "build(deps): ..." and "build(deps-dev): ...", our commit convention.
@@ -21,7 +24,7 @@ updates:
       interval: "weekly"
       day: "monday"
     groups:
-      github-actions:
+      actions:
         patterns: ["*"]
     commit-message:
       prefix: "ci"
