@@ -19,7 +19,9 @@ ragnosis = "ragnosis.cli:main"
 
 [dependency-groups]
 dev = [
-    "hypothesis>=6.170.26",
+    # Held at 6.170.14: Windows Smart App Control blocks the compiled module of
+    # later releases (tried up to 6.170.44). Lift the cap when a newer one loads.
+    "hypothesis>=6.170.14,<6.170.15",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
     "pytest-cov>=5.0",
