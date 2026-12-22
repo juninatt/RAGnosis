@@ -9,11 +9,7 @@ from playwright.sync_api import Page, expect
 from ragnosis.llm import LLMUnavailableError
 
 from .fake_model import ANSWER, FIRST_WORDS, FakeModel
-
-
-def ask(page: Page, question: str) -> None:
-    page.get_by_role("textbox", name="Question").fill(question)
-    page.get_by_role("button", name="Ask").click()
+from .steps import ask
 
 
 def expect_error(page: Page, message: str) -> None:
