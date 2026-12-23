@@ -246,6 +246,12 @@ launchers that uv creates can be blocked because they are unsigned. Running
 the tools as modules avoids that: `uv run python -m pytest` and
 `uv run python -m mypy` accept the same options.
 
+The tests in `tests/browser/` open the web UI in Microsoft Edge, which must be
+installed. When one fails in CI, the run's page on GitHub has a
+`browser-failures` file to download, with a screenshot and a trace. Unpack it
+and open the trace with `uv run python -m playwright show-trace <trace.zip>` to
+step through what the browser did.
+
 ### Automation on GitHub
 
 - **Dependabot** opens a pull request every Monday when newer versions of the

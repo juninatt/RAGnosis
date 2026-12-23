@@ -26,8 +26,18 @@ jobs:
         run: uv run ruff format --check
       - name: Type check
         run: uv run mypy
+      # The browser tests use Microsoft Edge, which GitHub's Linux and Windows
+      # machines come with; without it they fail rather than being skipped.
       - name: Test
-        run: uv run pytest --cov
+        run: uv run pytest --cov --screenshot only-on-failure --tracing retain-on-failure
+      - name: Keep screenshots and traces of failed browser tests
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: browser-failures-${{ matrix.os }}
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 14
 
   commit-messages:
     # Only pushes and pull requests bring new commits to check.
