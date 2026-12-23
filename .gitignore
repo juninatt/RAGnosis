@@ -13,6 +13,7 @@ dist/
 .coverage
 coverage.xml
 htmlcov/
+test-results/
 
 # Secrets and personal overrides (the shared .env is committed)
 .env.local
