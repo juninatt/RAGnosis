@@ -9,7 +9,7 @@ dependencies = [
     "httpx>=0.29.0",
     "python-dotenv>=1.0",
     "sentence-transformers>=6.3.0",
-    "starlette>=1.10.0",
+    "starlette>=1.11.2",
     "torch>=2.16.0",
     "uvicorn>=0.58.0",
 ]
