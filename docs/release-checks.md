@@ -1,8 +1,9 @@
 # Release checks
 
 What is checked before a release, and a log of the checks that cannot be
-automated. CI and the scorecard cover the code and the answers; the manual
-checks cover what a new user meets: installing from scratch and using the page.
+automated. CI covers the code and the page in a real browser, and the scorecard
+covers the answers; the manual checks cover what is left: installing from
+scratch, and real answers on the page.
 
 ## Checklist
 
@@ -10,7 +11,11 @@ Before tagging a release:
 
 **Automated**
 
-- [ ] CI is green on Linux and Windows for the commit to be tagged.
+- [ ] CI is green on Linux and Windows for the commit to be tagged. Its browser
+      tests (`tests/browser/`) check, with a fake model, that the answer, the
+      time line and links to Wikipedia show, that the length choice is
+      remembered after a reload, what errors look like, dark mode and phone
+      width.
 - [ ] `uv run python -m ragnosis evaluate` reaches the required level (85 %)
       with the default settings; add the scorecard to
       [evaluation.md](evaluation.md) if prompts, models or search changed.
@@ -20,12 +25,13 @@ Before tagging a release:
 - [ ] **Clean install:** clone into an empty, short folder and follow
       *Getting started* in the README word for word, through a first answer
       with `ask` and in the web UI.
-- [ ] **Web UI:** ask one question in Swedish and one in English with short
-      and with detailed answers; check that the answer streams in, sources
-      link to Wikipedia, the time line shows, and the length choice is
-      remembered after a reload. Look at it in dark mode and at phone width.
-      If the page looks different from the screenshot in the README
-      (`docs/images/web-ui.png`), take a new one.
+- [ ] **Web UI:** with the real model, ask one question in Swedish with a short
+      answer and one in English with a detailed one; check that each answer
+      streams in, is correct and cites sources that support it.
+- [ ] **Only if the page's look changed:** look at it in light and dark mode and
+      at phone width, as the browser tests do not notice what is ugly or
+      misplaced, and take a new screenshot for the README
+      (`docs/images/web-ui.png`).
 - [ ] `CHANGELOG.md` has a section for the version, and `pyproject.toml`
       carries the version.
 
